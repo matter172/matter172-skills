@@ -1,0 +1,16 @@
+{
+  "name": "matter172-skills",
+  "owner": {
+    "name": "matter172"
+  },
+  "metadata": {
+    "description": "A collection of Claude Code skills by matter172."
+  },
+  "plugins": [
+    {
+      "name": "matter172-skills",
+      "source": "./",
+      "description": "A collection of Claude Code skills. Includes issue-first git workflow skills: create an issue, create a branch, commit, and open a pull request."
+    }
+  ]
+}
