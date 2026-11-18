@@ -1,0 +1,9 @@
+{
+  "name": "git-workflow",
+  "version": "1.0.0",
+  "description": "Git workflow skills: create an issue, create a branch, commit, and open a pull request in a consistent issue-first style.",
+  "author": {
+    "name": "matter172"
+  },
+  "keywords": ["git", "github", "workflow", "commit", "pull-request", "issue"]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "git-workflow",
+  "owner": {
+    "name": "matter172"
+  },
+  "metadata": {
+    "description": "Issue-first git workflow skills for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "git-workflow",
+      "source": "./",
+      "description": "Git workflow skills: create an issue, create a branch, commit, and open a pull request in a consistent issue-first style."
+    }
+  ]
+}
