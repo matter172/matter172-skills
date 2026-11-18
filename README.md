@@ -4,7 +4,7 @@ A Claude Code plugin with four skills for an issue-first git workflow:
 
 | Skill             | Use it to                                                         |
 |-------------------|-------------------------------------------------------------------|
-| `gh-issue`        | Investigate and open a GitHub issue (feature or bug).             |
+| `gh-issue`        | Open a GitHub issue from the repo's template, or GitHub's default. |
 | `gh-branch`       | Create a local `<type>/<issue>-<slug>` branch from `main`.        |
 | `gh-commit`       | Write atomic `type(scope): summary` commits with an issue footer. |
 | `gh-pull-request` | Push the branch and open a PR against `main`.                     |
