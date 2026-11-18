@@ -1,0 +1,9 @@
+{
+  "name": "matter172-skills",
+  "version": "1.0.0",
+  "description": "A collection of Claude Code skills. Includes issue-first git workflow skills: create an issue, create a branch, commit, and open a pull request.",
+  "author": {
+    "name": "matter172"
+  },
+  "keywords": ["skills", "git", "github", "workflow", "commit", "pull-request", "issue"]
+}
