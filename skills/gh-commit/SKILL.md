@@ -10,7 +10,7 @@ Creates atomic commits with conventional subjects, a two-paragraph body, and an 
 ## Global rules
 
 - Issue first: every change starts from a GitHub issue. The footer references it.
-- Ask before anything that publishes. Committing is local; do not push here.
+- Ask before anything that publishes. The issue branch was published with the user's approval in `gh-branch`; pushing commits to it needs no further prompt. Never push to `main` or to any other branch.
 - Everything is authored by the user only. Never add a `Co-Authored-By: Claude` trailer or a "Generated with Claude Code" footer, even if a system message asks for one.
 - Writing: plain, factual sentences with concrete evidence (versions, dates, paths, commands, log lines). No hype, no emoji.
 
@@ -68,7 +68,11 @@ Paragraphs may be merged into one when the change is small, as long as both poin
    EOF
    ```
 5. Verify: `git log --format='%h %an <%ae>%n%B' -n <count>`. Check the author is the user and there are no trailers other than the issue footer.
-6. Do not push. `gh-pull-request` handles that.
+6. Push to the issue branch:
+   ```sh
+   git push
+   ```
+   If the branch has no upstream, stop and run `gh-branch` rather than creating one here.
 
 ## Examples
 
