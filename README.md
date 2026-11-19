@@ -12,12 +12,12 @@ Four skills for an issue-first git workflow:
 | Skill             | Use it to                                                         |
 |-------------------|-------------------------------------------------------------------|
 | `gh-issue`        | Open a GitHub issue from the repo's template, or GitHub's default. |
-| `gh-branch`       | Create a local `<type>/<issue>-<slug>` branch from `main`.        |
-| `gh-commit`       | Write atomic `type(scope): summary` commits with an issue footer. |
-| `gh-pull-request` | Push the branch and open a PR against `main`.                     |
+| `gh-branch`       | Create a `<type>/<issue>-<slug>` branch linked to the issue.      |
+| `gh-commit`       | Write and push atomic `type(scope): summary` commits.             |
+| `gh-pull-request` | Open a PR from the issue branch against `main`.                   |
 
-The skills ask before anything that publishes (creating an issue, pushing,
-opening or merging a PR). They keep the user as the only author, so they
+The skills ask before anything that publishes (creating an issue or a
+branch, opening or merging a PR). They keep the user as the only author, so they
 add no AI trailers or footers.
 
 ## Requirements
@@ -54,9 +54,9 @@ cp -r skills/* ~/.claude/skills/
 A typical change goes through all four skills in order:
 
 1. `gh-issue`: draft the issue, approve it, and it is created with `gh issue create`.
-2. `gh-branch`: e.g. `feat/3-silverblue-support`.
-3. `gh-commit`: one commit per logical change. `Refs #3` on each, `Closes #3` on the last.
-4. `gh-pull-request`: review the draft, approve it, and the branch is pushed and the PR opened.
+2. `gh-branch`: approve the name, e.g. `feat/3-silverblue-support`, and it is created on GitHub, linked to the issue, and checked out.
+3. `gh-commit`: one commit per logical change. `Refs #3` on each, `Closes #3` on the last. Each commit is pushed to the branch.
+4. `gh-pull-request`: review the draft, approve it, and the PR is opened.
 
 Merge with `gh pr merge --merge` so the atomic commits are kept.
 
