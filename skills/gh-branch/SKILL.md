@@ -1,16 +1,16 @@
 ---
 name: gh-branch
-description: Create a local working branch for a GitHub issue, named <type>/<issue>-<slug>. Use after an issue exists and before making any commits, or when the user asks to start work on an issue.
+description: Create and publish a working branch for a GitHub issue, named <type>/<issue>-<slug>, linked to the issue. Use after an issue exists and before making any commits, or when the user asks to start work on an issue.
 ---
 
 # Create branch
 
-Creates a local branch for an existing issue from an up-to-date `main`. The branch is not pushed here; `gh-pull-request` pushes it.
+Creates a branch for an existing issue from `main` on GitHub with `gh issue develop`, so it is published and linked to the issue from the start, and checks it out locally. `gh-commit` pushes to it and `gh-pull-request` opens the PR from it.
 
 ## Global rules
 
 - Issue first: every change starts from a GitHub issue. If there is no issue number, run `gh-issue` first.
-- Ask before anything that publishes. This skill does not push.
+- Ask before anything that publishes. Creating the branch on GitHub publishes, so show the branch name and wait for an explicit yes.
 - Everything is authored by the user only. No AI trailers or footers anywhere.
 - Writing: plain, factual sentences. Put code in backticks. No hype, no emoji.
 
@@ -42,9 +42,15 @@ Examples:
    git pull --ff-only
    ```
    If the fast-forward fails, stop and report it. Do not merge or rebase without asking.
-3. **Create the branch:**
+3. **Show the branch name** and ask for approval to create it on GitHub.
+4. **After approval, create, link, and check out the branch:**
    ```sh
-   git switch -c feat/3-silverblue-support
+   gh issue develop 3 --name feat/3-silverblue-support --base main --checkout
    ```
-4. **Don't push yet.** Pushing happens in `gh-pull-request`, after the user approves.
-5. Report the branch name and the base commit (`git log -1 --oneline main`).
+   If a branch with that name already exists locally or on the remote, stop and ask the user. Do not overwrite it.
+5. **Confirm it tracks the remote:**
+   ```sh
+   git status -sb
+   ```
+   The first line must show `## feat/3-silverblue-support...origin/feat/3-silverblue-support`. If it does not, run `git branch -u origin/feat/3-silverblue-support`.
+6. Report the branch name, the base commit (`git log -1 --oneline main`), and that it is linked to the issue.

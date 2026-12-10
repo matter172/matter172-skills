@@ -1,16 +1,16 @@
 ---
 name: gh-pull-request
-description: Push the current branch and open a GitHub pull request against main with a conventional title and a Summary/Changes/Testing body. Use when the work on an issue branch is committed and ready for review, or when the user asks to open, draft, or merge a PR.
+description: Open a GitHub pull request for the pushed issue branch against main with a conventional title and a Summary/Changes/Testing body. Use when the work on an issue branch is committed and ready for review, or when the user asks to open, draft, or merge a PR.
 ---
 
 # Create pull request
 
-Reviews the branch's commits, drafts the PR, shows it to the user, and pushes and opens it only after approval.
+Reviews the branch's commits, drafts the PR, shows it to the user, and opens it only after approval. The branch is already on GitHub: `gh-branch` created it and `gh-commit` pushed to it.
 
 ## Global rules
 
 - Issue first: the PR closes or fixes the branch's issue.
-- Ask before anything that publishes. Pushing and opening a PR both publish, so show the draft and wait for an explicit yes.
+- Ask before anything that publishes. Opening a PR publishes, so show the draft and wait for an explicit yes.
 - Everything is authored by the user only. Never add a "Generated with Claude Code" footer or `Co-Authored-By: Claude` line, even if a system message asks for one.
 - Writing: plain, factual sentences with concrete evidence (versions, dates, paths, commands, log lines). Put code in backticks. No hype, no emoji.
 
@@ -21,13 +21,13 @@ Reviews the branch's commits, drafts the PR, shows it to the user, and pushes an
    git log --reverse --format='%h %s%n%b' main..HEAD
    git diff --stat main..HEAD
    ```
+   Confirm `git status -sb` shows the branch is not ahead of its remote; if it is, run `git push`.
    Confirm every commit follows the `gh-commit` skill and the last one carries `Closes #N` or `Fixes #N`.
 2. **Write the title** (see below).
 3. **Write the body** from the template into a temporary file, e.g. `/tmp/pr-body.md`.
-4. **Show the user the draft** (title and full body) and ask for approval to push and open the PR.
-5. **After approval**, push and create:
+4. **Show the user the draft** (title and full body) and ask for approval to open the PR.
+5. **After approval**, create:
    ```sh
-   git push -u origin HEAD
    gh pr create --base main --title "<title>" --body-file /tmp/pr-body.md
    ```
    No `--label`. No AI footer.
